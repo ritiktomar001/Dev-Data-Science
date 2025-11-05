@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title or "My Library" }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="text-gray-600 body-font bg-yellow-500 text-white">
+    <div class="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center">
+      <a href="{{ url_for('home') }}" class="flex title-font font-medium items-center mb-4 md:mb-0">
+        <img src="https://www.shutterstock.com/image-vector/open-book-logo-education-flat-260nw-2273881327.jpg" alt="Logo" class="w-12 h-12 rounded">
+        <span class="ml-3 text-xl text-white">My Library</span>
+      </a>
+      <nav class="md:ml-auto flex flex-wrap items-center text-base justify-center">
+        <a href="{{ url_for('home') }}" class="mr-5 hover:text-gray-900">Home</a>
+        <a href="{{ url_for('books') }}" class="mr-5 hover:text-gray-900">Books</a>
+        <a href="{{ url_for('admin_users') }}" class="mr-5 hover:text-gray-900">Admin Users</a>
+        {% if 'user' in session %}
+          <a href="{{ url_for('logout') }}" class="mr-5 hover:text-gray-900">Logout</a>
+        {% else %}
+          <a href="{{ url_for('customer_reg') }}" class="mr-5 hover:text-gray-900">Sign Up</a>
+          <a href="{{ url_for('login') }}" class="mr-5 hover:text-gray-900">Login</a>
+           <a href="{{ url_for('home') }}" class="mr-5 hover:text-gray-900">Dashboard</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <div class="container mx-auto mt-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="p-3 mb-2 rounded text-center {% if category == 'success' %}bg-green-200 text-green-800{% elif category == 'danger' %}bg-red-200 text-red-800{% elif category == 'warning' %}bg-yellow-200 text-yellow-800{% else %}bg-gray-200 text-gray-800{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <main class="flex-grow container mx-auto">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-gray-200 py-4 text-center text-sm text-gray-600">
+    © {{ current_year or 2025 }} My Library. All rights reserved.
+  </footer>
+</body>
+</html>

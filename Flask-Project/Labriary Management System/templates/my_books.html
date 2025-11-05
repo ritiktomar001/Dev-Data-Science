@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-3xl font-bold mb-6 text-center">My Books</h2>
+
+<a href="{{ url_for('create_book') }}" class="bg-yellow-500 text-white px-6 py-2 rounded hover:bg-yellow-600 mb-4 inline-block">✍️ Write New Book</a>
+
+{% if books %}
+<table class="w-full border">
+  <thead class="bg-gray-200">
+    <tr>
+      <th>Title</th><th>Author</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for book in books %}
+    <tr class="border-b">
+      <td>{{ book.title }}</td>
+      <td>{{ book.author }}</td>
+      <td>
+        <a href="{{ url_for('update_book', id=book.id) }}" class="bg-green-500 text-white px-2 py-1 rounded hover:bg-green-700">Update</a>
+        <a href="{{ url_for('delete_book', id=book.id) }}" class="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-700" onclick="return confirm('Are you sure?')">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}

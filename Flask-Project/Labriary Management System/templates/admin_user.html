@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>All Users</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th><th>Email</th><th>Gender</th><th>Role</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for user in users %}
+    <tr>
+      <td>{{ user.name }}</td>
+      <td>{{ user.email }}</td>
+      <td>{{ user.gender }}</td>
+      <td>{{ user.role }}</td>
+      <td>
+        <a href="{{ url_for('update_customer', id=user.id) }}">Update</a>
+        <a href="{{ url_for('admin_delete_user', id=user.id) }}">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="max-w-xl mx-auto bg-white p-8 rounded shadow">
+  <h2 class="text-2xl font-bold mb-6 text-center">Create Book</h2>
+  <form method="POST" action="{{ url_for('create_book') }}">
+    <div class="mb-4">
+      <label>Title</label>
+      <input type="text" name="title" required class="w-full p-3 border rounded" placeholder="Book Title">
+    </div>
+    <div class="mb-4">
+      <label>Author</label>
+      <input type="text" name="author" required class="w-full p-3 border rounded" placeholder="Author Name">
+    </div>
+    <div class="mb-4">
+      <label>Content</label>
+      <textarea name="content" rows="6" required class="w-full p-3 border rounded" placeholder="Write your book content..."></textarea>
+    </div>
+    <button type="submit" class="w-full bg-yellow-500 text-white py-3 rounded hover:bg-yellow-600">Submit Book</button>
+  </form>
+</section>
+{% endblock %}
